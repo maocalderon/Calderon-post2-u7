@@ -87,12 +87,12 @@ curl -X POST http://localhost:8080/api/productos \
 }
 ```
 
-### ✅ Buscar producto por ID
+###  Buscar producto por ID
 ```bash
 curl -X GET http://localhost:8080/api/productos/1
 ```
 
-### ✅ Reducir stock
+### Reducir stock
 ```bash
 curl -X PATCH "http://localhost:8080/api/productos/1/stock?cantidad=3"
 ```
@@ -107,7 +107,7 @@ curl -X PATCH "http://localhost:8080/api/productos/1/stock?cantidad=3"
 }
 ```
 
-### ✅ Error — Stock insuficiente (400 Bad Request)
+### Error — Stock insuficiente (400 Bad Request)
 ```bash
 curl -X PATCH "http://localhost:8080/api/productos/1/stock?cantidad=999"
 ```
@@ -118,7 +118,7 @@ curl -X PATCH "http://localhost:8080/api/productos/1/stock?cantidad=999"
 }
 ```
 
-### ✅ Error — Precio inválido (400 Bad Request)
+###  Error — Precio inválido (400 Bad Request)
 ```bash
 curl -X POST http://localhost:8080/api/productos \
   -H "Content-Type: application/json" \
@@ -131,7 +131,7 @@ curl -X POST http://localhost:8080/api/productos \
 }
 ```
 
-### ✅ Error — Producto no encontrado (404 Not Found)
+###  Error — Producto no encontrado (404 Not Found)
 ```bash
 curl -X GET http://localhost:8080/api/productos/999
 ```
@@ -147,16 +147,4 @@ curl -X GET http://localhost:8080/api/productos/999
 ![alt text](image-3.png)
 ![alt text](image-4.png)
 
----
 
-## Historial de commits sugerido
-
-```
-git commit -m "feat: agregar estructura base del proyecto hexagonal"
-git commit -m "feat: implementar dominio puro (Producto, puertos, excepciones)"
-git commit -m "feat: implementar servicio de dominio ProductoDomainService"
-git commit -m "feat: implementar adaptador de persistencia JPA"
-git commit -m "feat: implementar adaptador web REST ProductoController"
-git commit -m "feat: agregar BeanConfiguration y GlobalExceptionHandler"
-git commit -m "docs: agregar README con diagrama de arquitectura hexagonal"
-```
